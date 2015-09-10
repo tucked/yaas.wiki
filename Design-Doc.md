@@ -7,6 +7,20 @@ $ yaas version
 yaas version 0.0.1
 ```
 
+### Blueprint
+
+```
+$ yaas blueprint add ./blueprint1.json
+$ cat blueprint2.json | yaas blueprint add
+$ yaas blueprint list
+blueprint1
+blueprint2
+$ yass blueprint rm blueprint1
+$ yaas blueprint list
+blueprint2
+```
+* Note: `yaas blueprint list` should list the name of the actual Blueprint (as specified inside the JSON file) which may differ from the file name.
+
 ### Cluster
 
 ```
