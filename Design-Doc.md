@@ -5,6 +5,7 @@ Design by example
 ```
 $ yaas version
 yaas version 0.0.1
+^I think this should be yaas --version, the canonical thing for unix programs.
 ```
 
 ### Blueprint
