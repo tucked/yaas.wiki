@@ -48,7 +48,6 @@ jlow-temp
 $ yaas cluster create --blueprint=blueprint2 a.example.com[:host_group] [b.example.com ...]
 ```
 * Note: This would probably be analogous to `ambari-shell`'s `autoAssign`. We need to make sure there is a way to manually assign hosts to specific host groups. This could be difficult because templates are not stored on the server (so something like `yaas template list` doesn't makes sense unless it's stored locally).
-```
 
 ### Repository
 * view: See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
