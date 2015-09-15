@@ -3,9 +3,12 @@ Design by example
 ## Version
 
 ```
+$ yaas version
+yaas version 0.0.1 (add license/author/etc. info?)
 $ yaas --version
-yaas version 0.0.1
+0.0.1
 ```
+* These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
 
 ## Top level commands
 All require setting the YAAS_AMBARI_SERVER environment variable with the url of your ambari server, or passing in "--server" to any command.
