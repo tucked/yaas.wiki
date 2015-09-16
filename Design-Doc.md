@@ -19,6 +19,7 @@ $ yaas [command] [args]
 ```
 $ yaas --server=http://ambari.server:8080/ [command] [args]
 ```
+* We should allow the plural and singular of all subcommands.
 
 ### Blueprint
 
@@ -48,9 +49,9 @@ jlow-temp
 $ yaas cluster create --blueprint=blueprint2 a.example.com[:host_group] [b.example.com ...]
 ```
 * Note: This would probably be analogous to `ambari-shell`'s `autoAssign`. We need to make sure there is a way to manually assign hosts to specific host groups. This could be difficult because templates are not stored on the server (so something like `yaas template list` doesn't makes sense unless it's stored locally).
+* This needs a cluster name as the first positional argument. (i.e. yaas cluster create foo ...)
 
-### Repository
-_Can/Should we shorten this to `yaas repo`? -dtucker_
+### Repo
 * view: See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
   * stack-version (e.g. HDP)
   * stack-version (e.g. 2.2)
@@ -58,7 +59,7 @@ _Can/Should we shorten this to `yaas repo`? -dtucker_
   * repo-id (e.g. HDP-UTILS)
 * set: Specify all of the above parameters as well as "repo-url" to set the baseurl for a repository.
 ```
-$ yaas repositories view
+$ yaas repo view
 HDP 2.2
   redhat5
     HDP: http://your.mirror.com/redhat5/HDP
@@ -70,7 +71,7 @@ HDP 2.2
 ```
 
 ```
-$ yaas repositories view --stack-version=HDP --version=2.2 --repo-id=HDP
+$ yaas repo view --stack-version=HDP --version=2.2 --repo-id=HDP
 redhat5
   HDP: http://your.mirror.com/redhat5/HDP
 redhat6
@@ -79,10 +80,10 @@ redhat6
 ```
 
 ```
-$ yaas repositories view --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP
+$ yaas repo view --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP
 http://your.mirror.com/redhat6/HDP
 ```
 
 ```
-$ yaas repositories set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://your.other.mirror/redhat6/HDP
+$ yaas repo set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://your.other.mirror/redhat6/HDP
 ```
