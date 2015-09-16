@@ -19,7 +19,7 @@ Design by example
 * ~~cluster create - Create a cluster based on current blueprint and assigned hosts~~
   * **accepted**
 * ~~cluster delete - Delete the cluster~~
-  * **accepted**
+  * **accepted as `cluster rm`**
 * ~~cluster preview - Shows the currently assigned hosts~~
   * **rejected (n/a in stateless design)**
 * ~~cluster reset - Clears the host - host group assignments~~
@@ -30,7 +30,7 @@ Design by example
   * **rejected (n/a in stateless design)**
 * ~~hello - Prints a simple elephant to the console~~
   * **accepted**
-* help - List all commands usage
+* ~~help - List all commands usage~~
   * **accepted**
 * ~~hint - Shows some hints~~
   * **rejected (n/a in stateless design)**
