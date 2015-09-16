@@ -39,7 +39,7 @@ $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [com
 ```
 * We should allow the plural and singular of all subcommands.
   * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
-    * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -- jake-low
+    * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -jake
 
 ### Blueprint
 
