@@ -36,6 +36,7 @@ $ yaas --server=http://ambari.server:8080/ [command] [args]
 $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
 ```
 * We should allow the plural and singular of all subcommands.
+  * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
 
 ### Blueprint
 
