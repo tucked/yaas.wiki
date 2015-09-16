@@ -28,7 +28,7 @@ Design by example
 * debug on - Shows the URL of the API calls
 * ~~exit - Exits the shell~~
   * **rejected (n/a in stateless design)**
-* hello - Prints a simple elephant to the console
+* ~~hello - Prints a simple elephant to the console~~
   * **accepted**
 * help - List all commands usage
   * **accepted**
@@ -53,7 +53,12 @@ Design by example
 # yaas
 
 ## help
-TODO
+```
+$ yaas help
+...
+$ yaas --help
+...
+```
 
 ## version
 
@@ -66,6 +71,19 @@ $ yaas --version
 * These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
   * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action -karthik
     * My thinking is: I never know which of these to use haha... `--version` and `--help` seem to be UNIX-y and Pythonic while the `version` subparser seems to be more Hadoop-y. It's simple enough to implement, and we can have the best of both worlds. `help` falls into a similar situation. -dtucker
+
+## hello
+```
+$ yaas hello
+                .-.._
+          __  /`     '.
+       .-'  `/   (   a \
+      /      (    \,_   \
+     /|       '---` |\ =|
+    ` \    /__.-/  /  | |
+       |  / / \ \  \   \_\
+       |__|_|  |_|__\
+```
 
 # Server API Commands
 All API commands require setting these environment variables or specifying them to any command:
