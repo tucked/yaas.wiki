@@ -1,35 +1,54 @@
 Design by example
 
 # TODO
-`ambari-shell` supports these:
-* ~~blueprint add - Add a new blueprint with either --url or --file~~ **(accepted)**
-* ~~blueprint defaults - Adds the default blueprints to Ambari~~ **(rejected, non-standard)**
-* ~~blueprint list - Lists all known blueprints~~ **(accepted)**
-* ~~blueprint show - Shows the blueprint by its id~~ **(rejected, use `cat`)**
-* ~~cluster assign - Assign host to host group~~ **(accepted as `cluster create`)**
-* ~~cluster autoAssign - Auto assigns host to host groups (based on blueprint cardinality)~~ **(accepted as `cluster create`)**
-* ~~cluster build - Starts to build a cluster~~ **(accepted as `cluster create`)**
-* ~~cluster create - Create a cluster based on current blueprint and assigned hosts~~ **(accepted)**
-* ~~cluster delete - Delete the cluster~~ **(accepted)**
-* ~~cluster preview - Shows the currently assigned hosts~~ **(rejected, n/a in stateless design)**
-* ~~cluster reset - Clears the host - host group assignments~~ **(rejected, n/a in stateless design)**
+`ambari-shell` supports these (struck items are documented below):
+* ~~blueprint add - Add a new blueprint with either --url or --file~~
+  * **accepted**
+* ~~blueprint defaults - Adds the default blueprints to Ambari~~
+  * **rejected (non-standard)**
+* ~~blueprint list - Lists all known blueprints~~
+  * **accepted**
+* ~~blueprint show - Shows the blueprint by its id~~
+  * **rejected (Use `cat`.)**
+* ~~cluster assign - Assign host to host group~~
+  * **accepted as `cluster create`**
+* ~~cluster autoAssign - Auto assigns host to host groups (based on blueprint cardinality)~~
+  * **accepted as `cluster create`**
+* ~~cluster build - Starts to build a cluster~~
+  * **accepted as `cluster create`**
+* ~~cluster create - Create a cluster based on current blueprint and assigned hosts~~
+  * **accepted**
+* ~~cluster delete - Delete the cluster~~
+  * **accepted**
+* ~~cluster preview - Shows the currently assigned hosts~~
+  * **rejected (n/a in stateless design)**
+* ~~cluster reset - Clears the host - host group assignments~~
+  * **rejected (n/a in stateless design)**
 * debug off - Stops showing the URL of the API calls
 * debug on - Shows the URL of the API calls
-* ~~exit - Exits the shell~~ (rejected, n/a in stateless design)
-* ~~hello - Prints a simple elephant to the console~~ **(accepted)**
-* help - List all commands usage **(accepted)**
-* ~~hint - Shows some hints~~ **(rejected, n/a in stateless design)**
+* ~~exit - Exits the shell~~
+  * **rejected (n/a in stateless design)**
+* hello - Prints a simple elephant to the console
+  * **accepted**
+* help - List all commands usage
+  * **accepted**
+* ~~hint - Shows some hints~~
+  * **rejected (n/a in stateless design)**
 * host components - Lists the components assigned to the selected host
-* ~~host focus - Sets the useHost to the specified host~~ **(rejected, n/a in stateless design)**
+* ~~host focus - Sets the useHost to the specified host~~
+  * **rejected (n/a in stateless design)**
 * host list - Lists the available hosts
-* ~~quit - Exits the shell~~ **(rejected, n/a in stateless design)**
-* ~~script - Parses the specified resource file and executes its commands~~ **(rejected, n/a in stateless design)**
+* ~~quit - Exits the shell~~
+  * **rejected (n/a in stateless design)**
+* ~~script - Parses the specified resource file and executes its commands~~
+  * **rejected (n/a in stateless design)**
 * service components - Lists all services with their components
 * service list - Lists the available services
 * services start - Starts all the services
 * services stop - Stops all the running services
 * tasks - Lists the Ambari tasks
-* ~~version - Displays shell version~~ **(accepted)**
+* ~~version - Displays shell version~~
+  * **accepted**
 
 # yaas
 
