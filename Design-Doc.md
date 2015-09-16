@@ -1,7 +1,7 @@
 Design by example
 
 # TODO
-`ambari-shell` supports these (struck items are documented below):
+`ambari-shell` supports these (struck items are documented below or rejected):
 * ~~blueprint add - Add a new blueprint with either --url or --file~~
   * **accepted**
 * ~~blueprint defaults - Adds the default blueprints to Ambari~~
@@ -24,8 +24,10 @@ Design by example
   * **rejected (n/a in stateless design)**
 * ~~cluster reset - Clears the host - host group assignments~~
   * **rejected (n/a in stateless design)**
-* debug off - Stops showing the URL of the API calls
+* ~~debug off - Stops showing the URL of the API calls~~
+  * **rejected (n/a in stateless design)**
 * debug on - Shows the URL of the API calls
+  * [DISCUSS] Do we want `--verbose` to do this? -dtucker
 * ~~exit - Exits the shell~~
   * **rejected (n/a in stateless design)**
 * ~~hello - Prints a simple elephant to the console~~
@@ -64,11 +66,11 @@ $ yaas --help
 
 ```
 $ yaas version
-yaas version 0.0.1 (add license/author/etc. info?)
+yaas version 0.0.1 ([DISCUSS] add license/author/etc. info?)
 $ yaas --version
 0.0.1
 ```
-* These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
+* [DISCUSS] These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
   * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action -karthik
     * My thinking is: I never know which of these to use haha... `--version` and `--help` seem to be UNIX-y and Pythonic while the `version` subparser seems to be more Hadoop-y. It's simple enough to implement, and we can have the best of both worlds. `help` falls into a similar situation. -dtucker
 
@@ -89,7 +91,7 @@ $ yaas hello
 All API commands require setting these environment variables or specifying them to any command:
 * `YAAS_AMBARI_SERVER`--the url of your ambari server.
   * Example: http://ambari.server:8080/
-    * A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
+    * [DISCUSS] A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
   * Default: *none* (This is required.)
   * Command line override: `--server`
 * `YAAS_USER`--the user to auth with your ambari server.
@@ -108,7 +110,7 @@ $ yaas [command] [args]
 $ yaas --server=http://ambari.server:8080/ [command] [args]
 $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
 ```
-* We should allow the plural and singular of all subcommands.
+* [DISCUSS] We should allow the plural and singular of all subcommands.
   * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
     * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -jake
       * Karthik, after you've read this, delete this discussion (it's in the history). -dtucker
@@ -135,6 +137,7 @@ $ yass blueprint rm blueprint1
 $ yaas blueprint list
 blueprint2
 ```
+* [DISCUSS] `ambari-shell` doesn't actually implement this. I wonder if that is because Ambari REST API doesn't support it? -dtucker
 
 ## cluster
 
@@ -165,11 +168,11 @@ cluster_foo
 
 ## repo
 
-* Would `add` makes sense under `repo`? -dtucker
+* [DISCUSS] Would `add` makes sense under `repo`? -dtucker
 
 ### view
 
-* I vote we change this to `list` to be more consistent with `blueprint` and `cluster`. -dtucker
+* [DISCUSS] I vote we change this to `list` to be more consistent with `blueprint` and `cluster`. -dtucker
 
 See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
   * stack-version (e.g. HDP)
