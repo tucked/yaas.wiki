@@ -9,12 +9,14 @@ $ yaas --version
 0.0.1
 ```
 * These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
-  * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action
+  * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action -karthik
+    * My thinking is: I never know which of these to use haha... `--version` and `--help` seem to be UNIX-y and Pythonic while the `version` subparser seems to be more Hadoop-y. It's simple enough to implement, and we can have the best of both worlds. `help` falls into a similar situation. -dtucker
 
 ## Top level commands
 All require setting these environment variables or specifying them to any command:
 * YAAS_AMBARI_SERVER--the url of your ambari server.
   * Example: http://ambari.server:8080/
+    * A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
   * Default: *None*. This is required
   * Command line override: --server
 * YAAS_USER--the user to auth with your ambari server.
@@ -63,10 +65,9 @@ jlow-temp
 ```
 
 ```
-$ yaas cluster create --blueprint=blueprint2 a.example.com[:host_group] [b.example.com ...]
+$ yaas cluster create --blueprint=blueprint2 --name=cluster_foo a.example.com[:host_group] [b.example.com ...]
 ```
 * Note: This would probably be analogous to `ambari-shell`'s `autoAssign`. We need to make sure there is a way to manually assign hosts to specific host groups. This could be difficult because templates are not stored on the server (so something like `yaas template list` doesn't makes sense unless it's stored locally).
-* This needs a cluster name as the first positional argument. (i.e. yaas cluster create foo ...)
 
 ### Repo
 * view: See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
