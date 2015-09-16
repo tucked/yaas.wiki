@@ -9,6 +9,7 @@ $ yaas --version
 0.0.1
 ```
 * These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
+  * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action
 
 ## Top level commands
 All require setting the YAAS_AMBARI_SERVER environment variable with the url of your ambari server, or passing in "--server" to any command.
