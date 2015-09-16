@@ -12,13 +12,28 @@ $ yaas --version
   * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action
 
 ## Top level commands
-All require setting the YAAS_AMBARI_SERVER environment variable with the url of your ambari server, or passing in "--server" to any command.
+All require setting these environment variables or specifying them to any command:
+* YAAS_AMBARI_SERVER--the url of your ambari server.
+  * Example: http://ambari.server:8080/
+  * Default: *None*. This is required
+  * Command line override: --server
+* YAAS_USER--the user to auth with your ambari server.
+  * Example: http://ambari.server:8080/
+  * Default: admin
+  * Command line override: --user
+* YAAS_PASSWORD--the url of your ambari server.
+  * Example: http://ambari.server:8080/
+  * Default: admin
+  * Command line override: --password
 ```
 $ export YAAS_AMBARI_SERVER=http://ambari.server:8080/
 $ yaas [command] [args]
 ```
 ```
 $ yaas --server=http://ambari.server:8080/ [command] [args]
+```
+```
+$ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
 ```
 * We should allow the plural and singular of all subcommands.
 
