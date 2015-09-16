@@ -70,6 +70,15 @@ jlow-temp
 $ yaas cluster create --blueprint=blueprint2 --name=cluster_foo a.example.com[:host_group] [b.example.com ...]
 ```
 
+```
+$ yaas cluster delete dtucker-2
+$ yaas cluster list
+cluster1
+dtucker-1
+jlow-temp
+cluster_foo
+```
+
 ### Repo
 * view: See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
   * stack-version (e.g. HDP)
@@ -121,7 +130,7 @@ $ yaas repo set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo
 * ~~cluster autoAssign - Auto assigns host to host groups (based on blueprint cardinality)~~ **(accepted as `cluster create`)**
 * ~~cluster build - Starts to build a cluster~~ **(accepted as `cluster create`)**
 * ~~cluster create - Create a cluster based on current blueprint and assigned hosts~~ **(accepted)**
-* cluster delete - Delete the cluster **(accepted)**
+* ~~cluster delete - Delete the cluster~~ **(accepted)**
 * ~~cluster preview - Shows the currently assigned hosts~~ **(rejected, n/a in stateless design)**
 * ~~cluster reset - Clears the host - host group assignments~~ **(rejected, n/a in stateless design)**
 * debug off - Stops showing the URL of the API calls
