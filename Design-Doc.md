@@ -1,125 +1,5 @@
 Design by example
 
-## Version
-
-```
-$ yaas version
-yaas version 0.0.1 (add license/author/etc. info?)
-$ yaas --version
-0.0.1
-```
-* These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
-  * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action -karthik
-    * My thinking is: I never know which of these to use haha... `--version` and `--help` seem to be UNIX-y and Pythonic while the `version` subparser seems to be more Hadoop-y. It's simple enough to implement, and we can have the best of both worlds. `help` falls into a similar situation. -dtucker
-
-## Top level commands
-All require setting these environment variables or specifying them to any command:
-* YAAS_AMBARI_SERVER--the url of your ambari server.
-  * Example: http://ambari.server:8080/
-    * A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
-  * Default: *None*. This is required
-  * Command line override: --server
-* YAAS_USER--the user to auth with your ambari server.
-  * Example: http://ambari.server:8080/
-  * Default: admin
-  * Command line override: --user
-* YAAS_PASSWORD--the url of your ambari server.
-  * Example: http://ambari.server:8080/
-  * Default: admin
-  * Command line override: --password
-```
-$ export YAAS_AMBARI_SERVER=http://ambari.server:8080/
-$ yaas [command] [args]
-```
-```
-$ yaas --server=http://ambari.server:8080/ [command] [args]
-```
-```
-$ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
-```
-* We should allow the plural and singular of all subcommands.
-  * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
-    * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -jake
-      * Karthik, after you've read this, delete this discussion (it's in the history). -dtucker
-
-### Blueprint
-
-```
-$ yaas blueprint add ./blueprint1.json
-$ cat blueprint2.json | yaas blueprint add
-$ yaas blueprint list
-blueprint1
-blueprint2
-$ yass blueprint rm blueprint1
-$ yaas blueprint list
-blueprint2
-```
-* Note: `yaas blueprint list` should list the name of the actual Blueprint (as specified inside the JSON file) which may differ from the file name.
-
-### Cluster
-
-```
-$ yaas cluster list
-cluster1
-dtucker-1
-dtucker-2
-jlow-temp
-```
-
-```
-$ yaas cluster create --blueprint=blueprint2 --name=cluster_foo a.example.com[:host_group] [b.example.com ...]
-```
-
-```
-$ yaas cluster delete dtucker-2
-$ yaas cluster list
-cluster1
-dtucker-1
-jlow-temp
-cluster_foo
-```
-
-### Repo
-* view: See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
-  * stack-version (e.g. HDP)
-  * stack-version (e.g. 2.2)
-  * os-type (e.g. redhat6)
-  * repo-id (e.g. HDP-UTILS)
-* set: Specify all of the above parameters as well as "repo-url" to set the baseurl for a repository.
-```
-$ yaas repo view
-HDP 2.2
-  redhat5
-    HDP: http://your.mirror.com/redhat5/HDP
-    HDP-UTILS: http://your.mirror.com/redhat5/HDP
-  redhat6
-    HDP: http://your.mirror.com/redhat6/HDP
-    HDP-UTILS: http://your.mirror.com/redhat6/HDP-UTILS-1.1.0.20
-  ...
-```
-
-```
-$ yaas repo view --stack-version=HDP --version=2.2 --repo-id=HDP
-redhat5
-  HDP: http://your.mirror.com/redhat5/HDP
-redhat6
-  HDP: http://your.mirror.com/redhat6/HDP
-...
-```
-
-```
-$ yaas repo view --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP
-http://your.mirror.com/redhat6/HDP
-```
-
-```
-$ yaas repo set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://your.other.mirror/redhat6/HDP
-```
-
-
-
-
-
 # TODO
 `ambari-shell` supports these:
 * ~~blueprint add - Add a new blueprint with either --url or --file~~ **(accepted)**
@@ -150,3 +30,137 @@ $ yaas repo set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo
 * services stop - Stops all the running services
 * tasks - Lists the Ambari tasks
 * ~~version - Displays shell version~~ **(accepted)**
+
+# yaas
+
+## help
+TODO
+
+## version
+
+```
+$ yaas version
+yaas version 0.0.1 (add license/author/etc. info?)
+$ yaas --version
+0.0.1
+```
+* These 2 options are not mutually exclusive. Let's have both! I also vote to make one machine-parseable.
+  * These seems like overkill to me for such a small project. Why do you want something that's "machine" parsable. I can make a pull request--argparse has "version" as an action -karthik
+    * My thinking is: I never know which of these to use haha... `--version` and `--help` seem to be UNIX-y and Pythonic while the `version` subparser seems to be more Hadoop-y. It's simple enough to implement, and we can have the best of both worlds. `help` falls into a similar situation. -dtucker
+
+# Server API Commands
+All API commands require setting these environment variables or specifying them to any command:
+* `YAAS_AMBARI_SERVER`--the url of your ambari server.
+  * Example: http://ambari.server:8080/
+    * A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
+  * Default: *none* (This is required.)
+  * Command line override: `--server`
+* `YAAS_USER`--the user to auth with your ambari server.
+  * Example: l337u53r
+  * Default: admin
+  * Command line override: `--user`
+* `YAAS_PASSWORD`--the url of your ambari server.
+  * Example: l337p455
+  * Default: admin
+  * Command line override: `--password`
+```
+$ export YAAS_AMBARI_SERVER=http://ambari.server:8080/
+$ yaas [command] [args]
+```
+```
+$ yaas --server=http://ambari.server:8080/ [command] [args]
+$ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
+```
+* We should allow the plural and singular of all subcommands.
+  * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
+    * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -jake
+      * Karthik, after you've read this, delete this discussion (it's in the history). -dtucker
+
+## blueprint
+
+### add
+```
+$ yaas blueprint add ./blueprint1.json
+$ cat blueprint2.json | yaas blueprint add
+```
+
+### list
+```
+$ yaas blueprint list
+blueprint1
+blueprint2
+```
+* Note: This will list the name of the actual Blueprint (as specified inside the JSON file) which may differ from the file name.
+
+### rm
+```
+$ yass blueprint rm blueprint1
+$ yaas blueprint list
+blueprint2
+```
+
+## cluster
+
+### create
+```
+$ yaas cluster create --blueprint=blueprint2 --name=cluster_foo a.example.com[:host_group] [b.example.com ...]
+```
+
+### list
+```
+$ yaas cluster list
+cluster1
+dtucker-1
+dtucker-2
+jlow-temp
+cluster_foo
+```
+
+### rm
+```
+$ yaas cluster rm dtucker-2
+$ yaas cluster list
+cluster1
+dtucker-1
+jlow-temp
+cluster_foo
+```
+
+## repo
+
+* Would `add` makes sense under `repo`? -dtucker
+
+### view
+
+* I vote we change this to `list` to be more consistent with `blueprint` and `cluster`. -dtucker
+
+See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
+  * stack-version (e.g. HDP)
+  * stack-version (e.g. 2.2)
+  * os-type (e.g. redhat6)
+  * repo-id (e.g. HDP-UTILS)
+```
+$ yaas repo view
+HDP 2.2
+  redhat5
+    HDP: http://your.mirror.com/redhat5/HDP
+    HDP-UTILS: http://your.mirror.com/redhat5/HDP
+  redhat6
+    HDP: http://your.mirror.com/redhat6/HDP
+    HDP-UTILS: http://your.mirror.com/redhat6/HDP-UTILS-1.1.0.20
+  ...
+$ yaas repo view --stack-version=HDP --version=2.2 --repo-id=HDP
+redhat5
+  HDP: http://your.mirror.com/redhat5/HDP
+redhat6
+  HDP: http://your.mirror.com/redhat6/HDP
+...
+$ yaas repo view --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP
+http://your.mirror.com/redhat6/HDP
+```
+
+### set
+Specify all of the above parameters as well as "repo-url" to set the baseurl for a repository.
+```
+$ yaas repo set --stack-version=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://your.other.mirror/redhat6/HDP
+```
