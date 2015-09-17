@@ -28,6 +28,7 @@ Design by example
   * **rejected (n/a in stateless design)**
 * debug on - Shows the URL of the API calls
   * [DISCUSS] Do we want `--verbose` to do this? -dtucker
+    * +1 on --verbose
 * ~~exit - Exits the shell~~
   * **rejected (n/a in stateless design)**
 * ~~hello - Prints a simple elephant to the console~~
@@ -86,12 +87,14 @@ $ yaas hello
        |  / / \ \  \   \_\
        |__|_|  |_|__\
 ```
+* Ia this really necessary? :p
 
 # Server API Commands
 All API commands require setting these environment variables or specifying them to any command:
 * `YAAS_AMBARI_SERVER`--the url of your ambari server.
   * Example: http://ambari.server:8080/
     * [DISCUSS] A "server" makes me think I should put an IP or FQDN. We should either run with `YAAS_SERVER` and `YAAS_SERVER_PORT` (which defaults to 8080) or `YAAS_SERVER_URL`. -dtucker
+    * I like YAAS_SERVER_URL.
   * Default: *none* (This is required.)
   * Command line override: `--server`
 * `YAAS_USER`--the user to auth with your ambari server.
@@ -110,10 +113,6 @@ $ yaas [command] [args]
 $ yaas --server=http://ambari.server:8080/ [command] [args]
 $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
 ```
-* [DISCUSS] We should allow the plural and singular of all subcommands.
-  * Maybe not. That would require python3, as aliases are not a part of python 2.7 argparse.
-    * Yeah this is a waste. Git/Docker/etc don't do this, and it breaks i18n. -jake
-      * Karthik, after you've read this, delete this discussion (it's in the history). -dtucker
 
 ## blueprint
 
@@ -138,6 +137,7 @@ $ yaas blueprint list
 blueprint2
 ```
 * [DISCUSS] `ambari-shell` doesn't actually implement this. I wonder if that is because Ambari REST API doesn't support it? -dtucker
+  * You can delete any resource that's an endpoint: https://github.com/apache/ambari/blob/trunk/ambari-server/docs/api/v1/index.md. Blueprints can probably be deleted. My guess is that this isn't a very common operation, so they just didn't include it.
 
 ## cluster
 
@@ -169,10 +169,12 @@ cluster_foo
 ## repo
 
 * [DISCUSS] Would `add` makes sense under `repo`? -dtucker
+  * No, because you are (potentially) overriding an existing value. `set` sounds idempotent (like HTTP PUT) and `add` sounds like HTTP POST.
 
-### view
+### list
 
 * [DISCUSS] I vote we change this to `list` to be more consistent with `blueprint` and `cluster`. -dtucker
+  * Agreed (delete when read)
 
 See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
   * stack-version (e.g. HDP)
