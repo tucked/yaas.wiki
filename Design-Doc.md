@@ -1,6 +1,6 @@
 Design by example
 
-# TODO
+# ambari-shell commands
 `ambari-shell` supports these (struck items are documented below or rejected):
 * ~~blueprint add - Add a new blueprint with either --url or --file~~
   * **accepted**
@@ -53,6 +53,7 @@ Design by example
 * ~~version - Displays shell version~~
   * **accepted**
 
+* [DISCUSS] Do we want finer grained control over services and tasks? i.e. start/stop/view status of services, and start, cancel, and view status of tasks? -karth295
 # yaas
 
 ## help
