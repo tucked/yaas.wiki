@@ -104,10 +104,18 @@ $ yaas blueprint show blueprint2 > blueprint2.json
 
 ## cluster
 
+### blueprint
+
+```
+$ yaas cluster show cluster_foo blueprint
+```
+
+* Note: This is equivalent to using `?format=blueprint`.
+
 ### create
 
 ```
-$ yaas cluster create --blueprint=blueprint2 --name=cluster_foo a.example.com[:host_group] [b.example.com ...]
+$ yaas cluster create cluster_foo [--blueprint=blueprint2] a.example.com[:host_group] [b.example.com ...]
 ```
 
 ### list
@@ -143,15 +151,6 @@ host_group_2
   c.example.com
 ...
 ```
-
-#### blueprint
-
-```
-$ yaas cluster show cluster_foo blueprint
-```
-
-* Note: This is equivalent to using `?format=blueprint`.
-* [DISCUSS] Does this need to be `... show blueprint cluster_foo`? @dmtucker
 
 ## repo
 
