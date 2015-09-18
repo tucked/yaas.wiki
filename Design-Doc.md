@@ -39,6 +39,7 @@ Design by example
   * **rejected (n/a in stateless design)**
 * host components - Lists the components assigned to the selected host
   * [DISCUSS] This is interesting. I think it would be cool to have, but we have no concept of a "selected" host... maybe we could do something like `yaas host <ip|fqdn> components` (or maybe `--ip`/`--fqdn`)? This kinda gets at a deeper issue too... at what point do we defer to the Ambari WUI? I would think never and that an "Ambari shell" would be able to be a complete replacement for the WUI. Thoughts? -dmtucker
+    * +1 I like the first one
 * ~~host focus - Sets the useHost to the specified host~~
   * **rejected (n/a in stateless design)**
 * host list - Lists the available hosts
@@ -99,6 +100,7 @@ $ yaas hello
 ```
 * Is this really necessary? :p -karth295
   * Well, obviously! It's already implemented so... unless we have a better use of `hello`, why not! -dmtucker (anyone, delete on next read)
+    * It seems a little silly and unnecessary
 
 # Server API Commands
 
