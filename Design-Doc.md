@@ -144,6 +144,15 @@ host_group_2
 ...
 ```
 
+#### blueprint
+
+```
+$ yaas cluster show cluster_foo blueprint
+```
+
+* Note: This is equivalent to using `?format=blueprint`.
+* [DISCUSS] Does this need to be `... show blueprint cluster_foo`? @dmtucker
+
 ## repo
 
 See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
