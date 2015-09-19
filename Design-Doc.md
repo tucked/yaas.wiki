@@ -60,6 +60,7 @@ All API commands require setting these environment variables or specifying them 
   * Example: l337p455
   * Default: admin
   * Command line override: `--password`
+
 ```
 $ export YAAS_SERVER_URL=http://ambari.server:8080/
 $ yaas [command] [args]
@@ -68,6 +69,8 @@ $ yaas [command] [args]
 $ yaas --server=http://ambari.server:8080/ [command] [args]
 $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
 ```
+
+> There doesn't need to be a command line parameter to override these defaults. Just use `env YAAS_USER=override yaas command ...` -- @jake-low
 
 ## blueprint
 
