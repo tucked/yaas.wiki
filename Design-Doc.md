@@ -114,6 +114,7 @@ $ yaas cluster show cluster_foo blueprint
 ```
 
 * Note: This is equivalent to using `?format=blueprint`.
+  * How about being future-proof and using `-f | --format` then? -- @jake-low
 
 ### create
 
