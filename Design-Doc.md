@@ -110,10 +110,9 @@ $ yaas blueprint show blueprint2 > blueprint2.json
 ### blueprint
 
 ```
-$ yaas cluster show cluster_foo blueprint
+$ yaas cluster show cluster_foo [--format=blueprint]
 ```
 
-* Note: This is equivalent to using `?format=blueprint`.
   * How about being future-proof and using `-f | --format` then? -- @jake-low
 
 ### create
