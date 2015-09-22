@@ -71,6 +71,7 @@ $ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [com
 ```
 
 > There doesn't need to be a command line parameter to override these defaults. Just use `env YAAS_USER=override yaas command ...` -- @jake-low
+* If we remove these, will yaas be runnable in a pure-python environment (e.g. Docker Python base image)? @dmtucker
 
 ## blueprint
 
@@ -112,8 +113,6 @@ $ yaas blueprint show blueprint2 > blueprint2.json
 ```
 $ yaas cluster show cluster_foo [--format=blueprint]
 ```
-
-  * How about being future-proof and using `-f | --format` then? -- @jake-low
 
 ### create
 
