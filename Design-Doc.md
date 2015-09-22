@@ -55,27 +55,17 @@ All API commands require setting these environment variables or specifying them 
 * `YAAS_SERVER_URL`--the url of your ambari server.
   * Example: http://ambari.server:8080/
   * Default: *none* (This is required.)
-  * Command line override: `--server`
 * `YAAS_USER`--the user to auth with your ambari server.
   * Example: l337u53r
   * Default: admin
-  * Command line override: `--user`
 * `YAAS_PASSWORD`--the url of your ambari server.
   * Example: l337p455
   * Default: admin
-  * Command line override: `--password`
 
 ```
 $ export YAAS_SERVER_URL=http://ambari.server:8080/
-$ yaas [command] [args]
+$ env YAAS_USER=foo yaas ...
 ```
-```
-$ yaas --server=http://ambari.server:8080/ [command] [args]
-$ yaas --server=http://ambari.server:8080 --user=hadoop --password=elephant [command] [args]
-```
-
-> There doesn't need to be a command line parameter to override these defaults. Just use `env YAAS_USER=override yaas command ...` -- @jake-low
-* If we remove these, will yaas be runnable in a pure-python environment (e.g. Docker Python base image)? @dmtucker
 
 ## blueprint
 
