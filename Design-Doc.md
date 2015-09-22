@@ -20,6 +20,10 @@ Remaining:
 
 # yaas
 
+Implement in Python 2 with interoperability with Python 3 in mind.
+* Use `from __future__ import print_function` and `print()`.
+* Use `.items()` instead of `.iteritems()`.
+
 ## help
 
 ```
