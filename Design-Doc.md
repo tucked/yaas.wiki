@@ -3,20 +3,12 @@
 ## Ambari Shell Parity
 
 Remaining:
-* hello - Prints a simple elephant to the console
-  * **rejected (This PoC needs to be removed.)**
 * host components - Lists the components assigned to the selected host
-  * [DISCUSS] This is interesting. I think it would be cool to have, but we have no concept of a "selected" host... maybe we could do something like `yaas host <ip|fqdn> components` (or maybe `--ip`/`--fqdn`)? This kinda gets at a deeper issue too... at what point do we defer to the Ambari WUI? I would think never and that an "Ambari shell" would be able to be a complete replacement for the WUI. Thoughts? @dmtucker
-    * +1 I like the first one @karth295
 * service components - Lists all services with their components
 * service list - Lists the available services
 * services start - Starts all the services
 * services stop - Stops all the running services
 * tasks - Lists the Ambari tasks
-
-## Other
-
-* blueprint create - Generate a blueprint
 
 # yaas
 
@@ -86,10 +78,10 @@ blueprint2
 
 * Note: This will list the name of the actual Blueprint (as specified inside the JSON file) which may differ from the file name.
 
-### rm
+### remove
 
 ```
-$ yaas blueprint rm blueprint1
+$ yaas blueprint remove blueprint1
 $ yaas blueprint list
 blueprint2
 ```
@@ -125,10 +117,10 @@ jlow-temp
 cluster_foo
 ```
 
-### rm
+### destroy
 
 ```
-$ yaas cluster rm dtucker-2
+$ yaas cluster destroy dtucker-2
 $ yaas cluster list
 cluster1
 dtucker-1
