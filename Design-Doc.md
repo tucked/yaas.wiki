@@ -148,8 +148,10 @@ See all configured repository URLs. Limit output by one or more of these paramet
   * os-type (e.g. redhat6)
   * repo-id (e.g. HDP-UTILS)
 
+### list
+
 ```
-$ yaas repo
+$ yaas repo list
 HDP 2.2
   redhat5
     HDP: http://www.example.com/redhat5/HDP
@@ -168,8 +170,10 @@ $ yaas repo list --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-i
 http://www.example.com/redhat6/HDP
 ```
 
+### set
+
 Specify all of the above parameters as well as "repo-url" to set the baseurl for a repository.
 
 ```
-$ yaas repo --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://other.example.com/redhat6/HDP
+$ yaas repo set --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://other.example.com/redhat6/HDP
 ```
