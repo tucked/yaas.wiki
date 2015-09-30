@@ -143,17 +143,17 @@ host_group_2
 
 ## repo
 
+### list
+
 See all configured repository URLs. Limit output by one or more of these parameters. Note that stack-version and stack-version must be specified together:
   * stack-name (e.g. HDP)
   * stack-version (e.g. 2.2)
   * os-type (e.g. redhat6)
-  * repo-id (e.g. HDP-UTILS)
-
-### list
+  * repo-name (e.g. HDP-UTILS)
 
 ```
 $ yaas repo list
-HDP 2.2
+HDP-2.2
   redhat5
     HDP: http://www.example.com/redhat5/HDP
     HDP-UTILS: http://www.example.com/redhat5/HDP
@@ -161,20 +161,30 @@ HDP 2.2
     HDP: http://www.example.com/redhat6/HDP
     HDP-UTILS: http://www.example.com/redhat6/HDP-UTILS-1.1.0.20
   ...
-$ yaas repo list --stack-name=HDP --stack-version=2.2 --repo-id=HDP
+$ yaas repo list --stack-name=HDP --stack-version=2.2 --repo-name=HDP-UTILS
 redhat5
-  HDP: http://www.example.com/redhat5/HDP
+  HDP: http://www.example.com/redhat5/HDP-UTILS
 redhat6
-  HDP: http://www.example.com/redhat6/HDP
+  HDP: http://www.example.com/redhat6/HDP-UTILS
 ...
-$ yaas repo list --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP
+$ yaas repo list --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-name=HDP
 http://www.example.com/redhat6/HDP
 ```
 
 ### set
 
-Specify all of the above parameters as well as "repo-url" to set the baseurl for a repository.
+```
+$ yaas repo set repo-changed.json
+```
+
+### add
 
 ```
-$ yaas repo set --stack-name=HDP --stack-version=2.2 --os-type=redhat6 --repo-id=HDP --repo-url=http://other.example.com/redhat6/HDP
+$ yaas repo add repo.json
+```
+
+### remove
+
+```
+$ yaas repo remove HDP 2.2
 ```
