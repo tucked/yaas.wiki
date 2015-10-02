@@ -1,5 +1,7 @@
 # Feature Proposals
 
+* host list - /api/v1/hosts
+
 ## Ambari Shell Parity
 
 Remaining:
