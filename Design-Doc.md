@@ -182,7 +182,8 @@ $ yaas repo set [--verify-baseurls=false] repo-changed.json
 ```
 $ yaas repo add [--verify-baseurls=false] repo.json
 ```
-* [DISCUSS]: What do we think about having a verify baseurls option? And should it default to true?
+* [DISCUSS]: What do we think about having a verify baseurls option? And should it default to true? @karth295
+  * +1 - It should default to whatever Ambari defaults to. @dmtucker
 
 ### remove
 
