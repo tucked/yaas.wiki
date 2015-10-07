@@ -180,16 +180,14 @@ http://www.example.com/redhat6/HDP
 ### set
 
 ```
-$ yaas repo set [--verify-baseurls=false] repo-changed.json
+$ yaas repo set [--verify-baseurls=true] repo-changed.json
 ```
 
 ### add
 
 ```
-$ yaas repo add [--verify-baseurls=false] repo.json
+$ yaas repo add [--verify-baseurls=true] repo.json
 ```
-* [DISCUSS]: What do we think about having a verify baseurls option? And should it default to true? @karth295
-  * +1 - It should default to whatever Ambari defaults to. @dmtucker
 
 ### remove
 
