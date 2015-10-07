@@ -50,6 +50,10 @@ All API commands require setting these environment variables or specifying them 
 * `YAAS_SERVER_URL`--the url of your ambari server.
   * Example: http://ambari.server:8080/
   * Default: *none* (This is required.)
+  * [DISCUSS]
+
+    > I vote we switch this to `YAAS_SCHEMA`, `YAAS_SERVER`, and `YAAS_PORT` for a few reasons. (1) We can set reasonable defaults for schema and port. (2) A proper URL (like the example above) includes a path (`/`); however, it is `yaas`'s job to specify the appropriate path (`/api/v1/...`). If both do it, we get something like `http://ambari.server:8080//api/v1/...` which returns a 404. (3) If we want to be smart about handling 2, we would probably end up parsing out schema, server, and port and storing them separately anyways. If they are split from the beginning, we can save the user some typing and the developer some parsing... win-win. @dmtucker
+
 * `YAAS_USER`--the user to auth with your ambari server.
   * Example: l337u53r
   * Default: admin
