@@ -1,7 +1,5 @@
 # Feature Proposals
 
-* host list - /api/v1/hosts
-
 ## Ambari Shell Parity
 
 Remaining:
@@ -41,28 +39,30 @@ x.x.x
 
 ```
 $ yaas --verbose ...
-(request + response)
+(full JSON response)
 ```
 
 # Server API Commands
 
 All API commands require setting these environment variables or specifying them to any command:
-* `YAAS_SERVER_URL`--the url of your ambari server.
-  * Example: http://ambari.server:8080/
+* `YAAS_SCHEME`--the scheme to use when connecting to ambari
+  * Example: https
+  * Default: http
+* `YAAS_SERVER`--the address or name of your ambari server
+  * Example: ambari.example.com
   * Default: *none* (This is required.)
-  * [DISCUSS]
-
-    > I vote we switch this to `YAAS_SCHEMA`, `YAAS_SERVER`, and `YAAS_PORT` for a few reasons. (1) We can set reasonable defaults for schema and port. (2) A proper URL (like the example above) includes a path (`/`); however, it is `yaas`'s job to specify the appropriate path (`/api/v1/...`). If both do it, we get something like `http://ambari.server:8080//api/v1/...` which returns a 404. (3) If we want to be smart about handling 2, we would probably end up parsing out schema, server, and port and storing them separately anyways. If they are split from the beginning, we can save the user some typing and the developer some parsing... win-win. @dmtucker
-
-* `YAAS_USER`--the user to auth with your ambari server.
+* `YAAS_PORT`--the port of your ambari server
+  * Example: 443
+  * Default: 8080
+* `YAAS_USER`--the user to auth with your ambari server
   * Example: l337u53r
   * Default: admin
-* `YAAS_PASSWORD`--the url of your ambari server.
+* `YAAS_PASSWORD`--the url of your ambari server
   * Example: l337p455
   * Default: admin
 
 ```
-$ export YAAS_SERVER_URL=http://ambari.server:8080/
+$ export YAAS_SERVER=ambari.example.com
 $ env YAAS_USER=foo yaas ...
 ```
 
@@ -145,6 +145,17 @@ host_group_1
 host_group_2
   c.example.com
 ...
+```
+
+## host
+
+### list
+
+```
+$ yaas host list
+a.example.com
+b.example.com
+c.example.com
 ```
 
 ## repo
