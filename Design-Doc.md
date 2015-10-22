@@ -1,5 +1,9 @@
 # Feature Proposals
 
+# `ambari-client` Parity
+
+https://github.com/apache/ambari/tree/trunk/ambari-client/python-client/src/main/python/ambari_client
+
 ## Ambari Shell Parity
 
 Remaining:
